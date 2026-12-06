@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:18
+    ports:
+      # Bound to localhost only, because trust auth below accepts any connection without a password.
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: laravel
+      # Matches the passwordless default DATABASE_URL in .env (local development only).
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      # postgres:18+ stores data under /var/lib/postgresql/<major>/, so mount the parent directory.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres-data:
