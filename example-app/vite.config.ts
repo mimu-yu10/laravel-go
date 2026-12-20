@@ -28,7 +28,8 @@ export default defineConfig({
         wgslVitePlugin(),
     ]),
     server: {
-        host: 'localhost',
+        host: process.env.VITE_DEV_SERVER_HOST ?? 'localhost',
+        hmr: { host: 'localhost' },
         watch: { ignored: ['**/storage/**'] },
     },
 });
